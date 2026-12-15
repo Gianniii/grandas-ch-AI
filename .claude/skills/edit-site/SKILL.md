@@ -5,7 +5,7 @@ description: Make a change to the grandas.ch Astro website (new section, text or
 
 # Editing the grandas.ch site
 
-Single-page Astro 5 site for Grandas (tiling & renovation, Lausanne region), in four languages: French at `/` (default), `/en/`, `/de/`, `/it/`. The README (in French) documents the content files for non-developers; keep it up to date when you change where things live.
+Single-page Astro 5 site for Grandas (tiling & renovation, Lausanne region), in five languages: French at `/` (default), `/en/`, `/de/`, `/it/`, `/es/`. The README (in French) documents the content files for non-developers; keep it up to date when you change where things live.
 
 ## Where things live
 
@@ -15,14 +15,14 @@ Single-page Astro 5 site for Grandas (tiling & renovation, Lausanne region), in 
 | One component per section | `src/components/*.astro` |
 | Company details: name, address, phone, WhatsApp, e-mail, hours, service areas, form endpoint | `src/data/site.ts` (single source, never hard-code these in components) |
 | All interface text, per language | `src/i18n/ui.ts` |
-| Services (photos + text in 4 languages) | `src/content/services/*.yaml`, schema in `src/content.config.ts` |
+| Services (photos + text in 5 languages; a photo with `after:` is shown as a before/after pair) | `src/content/services/*.yaml`, schema in `src/content.config.ts` |
 | Service photos | `src/assets/services/` (shrink phone photos first with `node scripts/resize.mjs <src> src/assets/services`) |
 | Design tokens and shared classes | `src/styles/global.css` |
 | `<head>`, SEO meta, hreflang | `src/layouts/Base.astro` |
 
 ## Rules
 
-- **Every text exists in all four languages.** A new key in `ui.ts` goes into `fr`, `en`, `de` and `it`. `UIKey` is typed from `fr`, and missing keys silently fall back to French, so check each language yourself. German is Swiss German usage: "Offerte" (not "Angebot"), "Mass" and "ss" (no "ß"). Formal address everywhere ("vous", "Sie", "voi").
+- **Every text exists in all five languages.** A new key in `ui.ts` goes into `fr`, `en`, `de`, `it` and `es`. `UIKey` is typed from `fr`, and missing keys silently fall back to French, so check each language yourself. German is Swiss German usage: "Offerte" (not "Angebot"), "Mass" and "ss" (no "ß"). Formal address everywhere ("vous", "Sie", "voi", "usted").
 - **Place names are not translated** (Lausanne, Romanel-sur-Lausanne, Gros-de-Vaud…). Use full official commune names; they also help local SEO.
 - **Contact details must stay identical** to the Google Business Profile, local.ch and search.ch. Change them only in `site.ts`.
 - **Reuse the existing look.** Sections use `<section class="section" id="…">`, a `.section-head` with `.kicker`, `h2` and lead `p`, and the buttons `.btn .btn-primary` / `.btn-ghost`. Colours come from the CSS variables (`--brand`, `--brand-dark`, `--brand-soft`, `--ink*`, `--line`, `--card`, `--bg`). Alternate section backgrounds so neighbouring sections stay distinct (About is orange, Process is white `--card`, the others use `--bg`). Icons are inline 24×24 stroke SVGs (Lucide style, `stroke-width="1.8"`). Every section must work at phone width (breakpoints around 860–900 px).

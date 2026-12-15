@@ -1,10 +1,10 @@
 # grandas.ch – site Astro
 
 Nouveau site de **Grandas – Carrelage & Rénovation** (Romanel-sur-Lausanne), construit avec [Astro](https://astro.build).
-Il remplace l'ancien thème Jekyll « Freelancer » avec un design moderne, des galeries de plusieurs photos par prestation et quatre langues.
+Il remplace l'ancien thème Jekyll « Freelancer » avec un design moderne, des galeries de plusieurs photos par prestation et cinq langues.
 
 - Français (par défaut) : `/`
-- Anglais : `/en/` · Allemand : `/de/` · Italien : `/it/`
+- Anglais : `/en/` · Allemand : `/de/` · Italien : `/it/` · Espagnol : `/es/`
 
 ## Démarrer
 
@@ -25,14 +25,14 @@ Tout le contenu éditable est dans trois endroits, aucun code à toucher.
 
 ### 1. Prestations – `src/content/services/*.yaml`
 
-Un fichier par prestation. Chaque fichier contient l'ordre d'affichage, la liste des photos et le texte dans les 4 langues :
+Un fichier par prestation. Chaque fichier contient l'ordre d'affichage, la liste des photos et le texte dans les 5 langues :
 
 ```yaml
 order: 1
 images:
   - src: ../../assets/services/ma_photo_1.jpg
   - src: ../../assets/services/ma_photo_2.jpg
-    alt: { fr: "Description", en: "Description", de: "...", it: "..." }   # facultatif
+    alt: { fr: "Description", en: "Description", de: "...", it: "...", es: "..." }   # facultatif
 fr:
   title: Titre
   summary: Une phrase courte affichée sur la carte.
@@ -41,9 +41,16 @@ fr:
 en: { ... }
 de: { ... }
 it: { ... }
+es: { ... }
 ```
 
 - **Ajouter une photo** : déposer le fichier dans `src/assets/services/` et ajouter une ligne `- src:` dans le YAML. La première photo sert de couverture. Astro redimensionne et convertit les images en WebP à la build.
+- **Paire avant / après** : ajouter `after:` sous une photo. Les deux photos s'affichent côte à côte dans la même vue, avec les étiquettes « Avant » et « Après » :
+
+  ```yaml
+  - src: ../../assets/services/photo_avant.jpg
+    after: ../../assets/services/photo_apres.jpg
+  ```
 - **Ajouter une prestation** : créer un nouveau fichier `.yaml` dans le même dossier.
 - **Supprimer / réordonner** : supprimer le fichier ou changer `order`.
 - Pour alléger des photos de téléphone avant de les ajouter : `node scripts/resize.mjs <dossier-source> src/assets/services` (max 2000 px, EXIF retiré, orientation corrigée).
@@ -70,7 +77,7 @@ src/
   components/          Nav, Hero, Services (cartes + galerie lightbox), About,
                        Process (« Comment ça se passe ? »), Contact, Footer
   pages/index.astro    page française (racine)
-  pages/[lang]/        pages en / de / it
+  pages/[lang]/        pages en / de / it / es
 public/                logo, favicon, CNAME
 scripts/resize.mjs     utilitaire pour réduire les photos
 .claude/skills/        instructions pour Claude Code (skill edit-site)

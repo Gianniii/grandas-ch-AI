@@ -1,5 +1,7 @@
 order: 6
 images:
+  - src: ../../assets/services/refaction_joints_avant.jpg
+    after: ../../assets/services/refaction_joints_apres.jpg
   - src: ../../assets/services/refaction_joints_2.jpg
   - src: ../../assets/services/refaction_joints_1.jpg
   - src: ../../assets/services/refaction_joints_3.jpg
@@ -54,3 +56,16 @@ it:
   tip: >-
     Consiglio: non utilizzate le soluzioni alternative proposte sul mercato (mastici di scarsa
     qualità, tinte sbiancanti, ecc.) che non faranno che peggiorare la situazione!
+es:
+  title: Renovación de juntas de silicona
+  summary: Estanqueidad recuperada en sus baños.
+  description: >-
+    Una junta de silicona, debido a las agresiones que sufre (jabón, dilatación de los materiales,
+    envejecimiento, limpieza, etc.), se desgasta, acaba secándose y pierde sus propiedades de
+    dilatación, fungicidas y de estanqueidad. Por ello conviene comprobar regularmente el estado de
+    sus siliconas, sobre todo en las zonas húmedas (duchas, bañeras, lavadero, estanques, piscinas,
+    etc.). Renovamos sus siliconas viejas para que recuperen sus propiedades y vuelvan a cumplir su
+    función principal de estanqueidad.
+  tip: >-
+    Consejo: no utilice las soluciones alternativas que se ofrecen en el mercado (masillas de mala
+    calidad, tintes blanqueadores, etc.), ya que solo empeorarán la situación.

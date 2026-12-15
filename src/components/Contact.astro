@@ -26,6 +26,7 @@ const next = `${getAbsoluteLocaleUrl(lang, '')}?sent=1#contact`;
         <label><span>{t('contact.email')}</span><input type="email" name="email" required autocomplete="email" /></label>
         <label><span>{t('contact.phone')}</span><input type="tel" name="phone" autocomplete="tel" /></label>
         <label><span>{t('contact.message')}</span><textarea name="message" rows="5" required></textarea></label>
+        <p class="hint">{t('contact.photosHint')}</p>
         <p class="sent" hidden>✓</p>
         <button class="btn btn-primary" type="submit">{t('contact.send')}</button>
       </form>
@@ -59,6 +60,7 @@ const next = `${getAbsoluteLocaleUrl(lang, '')}?sent=1#contact`;
   input, textarea { font: inherit; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); width: 100%; }
   input:focus, textarea:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px rgb(211 134 32 / .2); }
   textarea { resize: vertical; }
+  .hint { margin: -.4rem 0 0; font-size: .9rem; color: var(--ink-3); }
   .form .btn { justify-self: start; }
   .sent { padding: .9rem 1rem; border-radius: 12px; background: #e6f4ea; color: #1e6b3a; font-weight: 600; }
   .info { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; position: sticky; top: 96px; }
@@ -81,7 +83,7 @@ const next = `${getAbsoluteLocaleUrl(lang, '')}?sent=1#contact`;
     if (msg) {
       const by = document.documentElement.lang;
       msg.textContent =
-        { fr: 'Merci ! Votre message a bien été envoyé.', en: 'Thank you! Your message has been sent.', de: 'Danke! Ihre Nachricht wurde gesendet.', it: 'Grazie! Il vostro messaggio è stato inviato.' }[by] ?? 'Thank you!';
+        { fr: 'Merci ! Votre message a bien été envoyé.', en: 'Thank you! Your message has been sent.', de: 'Danke! Ihre Nachricht wurde gesendet.', it: 'Grazie! Il vostro messaggio è stato inviato.', es: '¡Gracias! Su mensaje ha sido enviado.' }[by] ?? 'Thank you!';
       msg.hidden = false;
       history.replaceState(null, '', location.pathname + '#contact');
     }

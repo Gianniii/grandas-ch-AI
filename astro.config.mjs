@@ -8,7 +8,7 @@ export default defineConfig({
   base: process.env.BASE ?? '/',
   i18n: {
     defaultLocale: 'fr',
-    locales: ['fr', 'en', 'de', 'it'],
+    locales: ['fr', 'en', 'de', 'it', 'es'],
     routing: { prefixDefaultLocale: false },
   },
 });
